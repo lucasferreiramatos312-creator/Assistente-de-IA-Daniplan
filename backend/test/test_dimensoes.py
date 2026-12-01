@@ -16,28 +16,28 @@ CASOS = [
     for valor in valores
 ]
 
+VALIDACAO_CRUZADA = {
+    "precisao_largura": ["EXATA", "APROXIMADA", "NAO_INFORMADA"],
+    "precisao_altura": ["EXATA", "APROXIMADA", "NAO_INFORMADA"],
+    "precisao_profundidade": ["EXATA", "APROXIMADA", "NAO_INFORMADA"]
+}
+
+CASOS_CRUZADOS = [
+    (campo, valor,)
+    for campo, valores in VALIDACAO_CRUZADA.items() 
+    for valor in valores
+
+]
+
 @pytest.mark.parametrize("campo, valor", CASOS, ids=[f"{campo}={valor!r}" for campo, valor in CASOS],)
 def test_dimensoes_invalidos(make_dimensoes, campo, valor):
     with pytest.raises(ValueError, match=campo):
         make_dimensoes(**{campo: valor})
-        
-def test_dimensao_informada_nao_pode_der_nao_informada(make_dimensoes, make_precisao):
-    p = make_precisao(precisao_largura="NAO_INFORMADA")
 
-    with pytest.raises(ValueError, match="largura"):
-        make_dimensoes(largura=4.75,precisao=p)
-
-def test_dimensao_nao_informada_nao_pode_ser_exata(make_dimensoes, make_precisao):
-    p = make_precisao(precisao_largura="EXATA")
-
-    with pytest.raises(ValueError, match="largura"):
-        make_dimensoes(largura=None, precisao=p)
-
-def test_dimensoes_informadas_nao_podem_ter_precisao_nao_informada(make_dimensoes, make_precisao):
-    p = make_precisao(precisao_largura="NAO_INTERPRETADO")
-
-    with pytest.raises(ValueError, match="largura"):
-        make_dimensoes(largura=5.0, precisao=p)
+@pytest.mark.parametrize("campo, valor", CASOS_CRUZADOS, ids=[f"{campo}={valor!r}" for campo, valor in CASOS_CRUZADOS],)        
+def test_dimensao_validacao_cruzadas(make_dimensoes, campo, valor):
+    with pytest.raises(ValueError, match=campo):
+        make_dimensoes(**{campo: valor})
 
 def test_dimensoes_validos(make_dimensoes):
     d = make_dimensoes()

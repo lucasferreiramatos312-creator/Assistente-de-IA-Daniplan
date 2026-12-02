@@ -16,7 +16,9 @@ CASOS = [
     for valor in valores
 ]
 
-VALIDACAO_CRUZADA = [
+CAMPOS = ["largura", "altura", "profundidade"]
+
+CRUZADA_INVALIDO = [
     (4.5, "NAO_INFORMADA"),
     (None, "EXATA"),
     (None, "APROXIMADA"),
@@ -28,12 +30,11 @@ def test_dimensoes_invalidos(make_dimensoes, campo, valor):
     with pytest.raises(ValueError, match=campo):
         make_dimensoes(**{campo: valor})
 
-@pytest.mark.parametrize("campo", ["largura", "altura", "profundidade"])
-@pytest.mark.parametrize("medida, precisao", VALIDACAO_CRUZADA)
+@pytest.mark.parametrize("campo", CAMPOS)
+@pytest.mark.parametrize("medida, precisao", CRUZADA_INVALIDO, ids=[f"medida={m}-precisao={p}" for m, p in CRUZADA_INVALIDO],)
 def test_dimensao_validacao_cruzadas(make_dimensoes, campo, medida, precisao):
-    kwargs = dict(**{campo: medida}, precisao_overrides={campo: precisao})
     with pytest.raises(ValueError, match=campo):
-        make_dimensoes(**kwargs)
+        make_dimensoes(**{campo: medida}, precisao_overrides={f"precisao_{campo}": precisao},)
 
 def test_dimensoes_validos(make_dimensoes):
     d = make_dimensoes()

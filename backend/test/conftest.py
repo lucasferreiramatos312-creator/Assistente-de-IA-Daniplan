@@ -14,6 +14,6 @@ def make_precisao():
 def make_dimensoes(make_precisao):
     def _make(precisao_overrides=None, **overrides):
         VALIDOS_DIM =  dict(largura=4.75, altura=3.12, profundidade=None,
-                    unidade="M", precisao=make_precisao(**precisao_overrides or {}))
+                    unidade="M", precisao=make_precisao(**(precisao_overrides or {})))
         return Dimensoes(**{**VALIDOS_DIM, **overrides})
     return _make

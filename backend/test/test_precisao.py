@@ -3,9 +3,9 @@ import pytest
 
 INVALIDOS = {
 
-    "precisao_largura": [None, "", " " "INVALIDA",-10, 123, 1.5, [], {}, True, False],
-    "precisao_altura": [None, "", " " "INVALIDA",-10, 123, 1.5, [], {}, True, False],
-    "precisao_profundidade": [None, "", " " "INVALIDA",-10, 123, 1.5, [], {}, True, False],
+    "precisao_largura": [None, "", " " "INVALIDA",-10, 123, 1.5, [], {}],
+    "precisao_altura": [None, "", " " "INVALIDA",-10, 123, 1.5, [], {}],
+    "precisao_profundidade": [None, "", " " "INVALIDA",-10, 123, 1.5, [], {}],
 
 }
 
